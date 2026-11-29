@@ -106,3 +106,65 @@ Arduino: abrir `firmware/InvernaderoESP32/InvernaderoESP32.ino`, seleccionar ESP
 
 ## 9. Demostración (9 min)
 2 min arquitectura y montaje; 3 min datos y control manual, comando inexistente y valor fuera de rango (cliente de prueba autorizado si la interfaz no permite órdenes inválidas); 2 min seguridad y datos personales; 2 min apagar/encender ESP32, aviso, reintento y recuperación de datos con hora. Repetir validación con APK y firmware candidatos antes de afirmar resultados de integración final.
+
+## Evidencias de funcionamiento
+
+Las siguientes evidencias corresponden a las pruebas realizadas durante la etapa de integración física del 25 de noviembre de 2026, utilizando la versión anterior a la incorporación de SQLite y almacenamiento persistente de mediciones en el ESP32.
+
+### Conexión Bluetooth y monitoreo
+
+Se estableció una conexión autorizada con el ESP32, recibiendo mediciones reales de temperatura y humedad. El sensor LDR no fue validado físicamente durante esta sesión.
+
+<img src="docs/evidencias/conexion.jpg" width="350" alt="Conexión Bluetooth y telemetría">
+
+### Reconexión automática
+
+Ante la pérdida de conexión, la aplicación informa al usuario, deshabilita los controles y realiza nuevos intentos de conexión automáticamente.
+
+<img src="docs/evidencias/reconexion.jpg" width="350" alt="Reconexión automática">
+
+### Almacenamiento temporal
+
+Se comprobó la visualización del historial de mediciones con fecha, hora y estado pendiente de sincronización durante la ausencia de Internet.
+
+<img src="docs/evidencias/historial.jpg" width="350" alt="Historial de mediciones">
+
+## Evidencias de seguridad en Firebase
+
+Las pruebas fueron realizadas mediante el simulador de reglas de Firebase Realtime Database.
+
+### Control 1: autenticación y control de acceso
+
+Se verificó la restricción de accesos no autenticados y el aislamiento de las mediciones de cada usuario.
+
+| Prueba | Resultado |
+|---|---|
+| Lectura sin autenticación | Denegada |
+| Escritura sin autenticación | Denegada |
+| Lectura de datos propios | Permitida |
+| Lectura de datos de otro usuario | Denegada |
+
+<p>
+<img src="docs/evidencias/firebase-sin-auth.png" width="250" alt="Lectura sin autenticación">
+<img src="docs/evidencias/firebase-escritura-denegada.png" width="250" alt="Escritura denegada">
+</p>
+
+<p>
+<img src="docs/evidencias/firebase-lectura-propia.png" width="250" alt="Lectura propia permitida">
+<img src="docs/evidencias/firebase-otro-usuario.png" width="250" alt="Lectura de otro usuario denegada">
+</p>
+
+### Control 2: validación e integridad de los datos
+
+Las reglas de Firebase verifican la estructura, los tipos y los rangos de las mediciones antes de permitir su almacenamiento.
+
+Se realizaron pruebas con mediciones válidas y con valores fuera del rango permitido, incluyendo una humedad del 150 %. Las capturas muestran los resultados de evaluación de las reglas.
+
+<p>
+<img src="docs/evidencias/firebase-validacion-correcta.png" width="250" alt="Validaciones correctas">
+<img src="docs/evidencias/firebase-validacion-rechazada.png" width="250" alt="Validación rechazada">
+</p>
+
+Estos controles contribuyen a la confidencialidad e integridad de la información, siguiendo los principios de seguridad de la familia ISO 27000.
+
+Las pruebas de integración física de las nuevas implementaciones SQLite y NVS quedan pendientes de validación.
