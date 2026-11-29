@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@drawable/fondo_degradado">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp" android:gravity="center" android:background="@drawable/fondo_degradado">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌱" android:textSize="64sp" android:layout_marginBottom="16dp" android:textColor="#203A30" android:fontFamily="sans-serif"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Invernadero IoT" android:textSize="30sp" android:textStyle="bold" android:textColor="#174C39" android:layout_marginBottom="18dp" android:fontFamily="sans-serif"/>
+    <EditText android:id="@+id/etEmail" android:layout_width="match_parent" android:layout_height="60dp" android:hint="✉️ Correo electrónico" android:inputType="textEmailAddress" android:background="@drawable/fondo_tarjeta" android:padding="16dp" android:textSize="17sp" android:elevation="0dp" android:layout_marginBottom="16dp" android:textColor="#203A30" android:textColorHint="#526B60"/>
+    <EditText android:id="@+id/etPassword" android:layout_width="match_parent" android:layout_height="60dp" android:hint="🔑 Contraseña" android:inputType="textPassword" android:background="@drawable/fondo_tarjeta" android:padding="16dp" android:textSize="17sp" android:elevation="0dp" android:layout_marginBottom="16dp" android:textColor="#203A30" android:textColorHint="#526B60"/>
+    <Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="56dp" android:text="Iniciar Sesión" android:textSize="15sp" android:backgroundTint="@color/iot_primary" android:textColor="@color/iot_primary_text" android:textAllCaps="false" android:layout_marginBottom="4dp" android:fontFamily="sans-serif-medium"/>
+  </LinearLayout>
+</ScrollView>

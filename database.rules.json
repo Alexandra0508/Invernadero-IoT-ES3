@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "mediciones": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$id": {
+          ".write": "auth != null && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['receivedAt','temp','hum','ldr'])",
+          "receivedAt": {".validate": "newData.isNumber() && newData.val() > 0"},
+          "temp": {".validate": "newData.isNumber() && newData.val() >= -40 && newData.val() <= 80"},
+          "hum": {".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"},
+          "ldr": {".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4095"},
+          "$other": {".validate": false}
+        }
+      }
+    }
+  }
+}
